@@ -23,7 +23,7 @@ Smart Energy Saving Smart Home automation system.
 
 > Browser-এ সরাসরি প্রজেক্টটি test করতে নিচের link-এ যাও:
 
-👉 **[Smart Home Working Simulation — Click to Open](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html)**
+👉 **[Smart Home Working Simulation — Click to download file and run here](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html)**
 
 **কিভাবে use করবে:**
 - **"মানুষ প্রবেশ করল"** বাটনে click করো → লাইট জ্বলবে, ১০ সেকেন্ড পর নিজে বন্ধ হবে
