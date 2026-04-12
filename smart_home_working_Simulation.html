@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Energy Saving Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0f1425;
+  --bg3: #141830;
+  --card: #161c2e;
+  --card2: #1c243a;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e8eaf6;
+  --text2: #8892b0;
+  --text3: #4a5568;
+  --green: #00e5a0;
+  --green2: #00b37d;
+  --green-bg: rgba(0,229,160,0.08);
+  --blue: #4d9fff;
+  --blue2: #2563eb;
+  --blue-bg: rgba(77,159,255,0.08);
+  --amber: #ffb547;
+  --amber2: #f59e0b;
+  --amber-bg: rgba(255,181,71,0.08);
+  --red: #ff5f6b;
+  --red-bg: rgba(255,95,107,0.08);
+  --purple: #a78bfa;
+  --purple-bg: rgba(167,139,250,0.08);
+  --cyan: #22d3ee;
+  --font: 'Space Grotesk', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* Background grid */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(77,159,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(77,159,255,0.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;z-index:0;
+}
+
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:2rem 1.2rem 3rem}
+
+/* ── HEADER ── */
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:12px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#4d9fff22,#00e5a022);border:1px solid rgba(77,159,255,0.3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.logo-icon::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#4d9fff15,#00e5a015)}
+.logo-icon svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.logo-text h1{font-size:19px;font-weight:700;letter-spacing:-.3px;background:linear-gradient(90deg,#e8eaf6,#8892b0);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-text p{font-size:12px;color:var(--text3);margin-top:2px;font-family:var(--mono)}
+.status-pill{display:flex;align-items:center;gap:7px;background:var(--green-bg);border:1px solid rgba(0,229,160,0.2);border-radius:30px;padding:6px 14px;font-size:12px;color:var(--green);font-weight:500}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,229,160,.5)}50%{box-shadow:0 0 0 6px rgba(0,229,160,0)}}
+
+/* ── METRICS ROW ── */
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:1.5rem}
+.metric{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;transition:border-color .3s}
+.metric::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px 2px 0 0;transition:opacity .3s}
+.metric.m-light::before{background:linear-gradient(90deg,var(--amber),var(--amber2))}
+.metric.m-temp::before{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.metric.m-fan::before{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.metric:hover{border-color:var(--border2)}
+.m-lbl{font-size:10px;font-weight:600;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase;margin-bottom:8px;font-family:var(--mono)}
+.m-val{font-size:26px;font-weight:700;line-height:1;transition:color .3s}
+.m-val.off{color:var(--text2)}
+.m-val.on-green{color:var(--green)}
+.m-val.on-amber{color:var(--amber)}
+.m-val.on-red{color:var(--red)}
+.m-val.on-blue{color:var(--blue)}
+.m-unit{font-size:11px;color:var(--text3);margin-top:5px;font-family:var(--mono)}
+
+/* ── CARDS ── */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:1.5rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.4rem;position:relative;overflow:hidden;transition:border-color .3s,transform .2s}
+.card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.card-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
+.card.light-card .card-accent{background:linear-gradient(90deg,#ffb547,#ff7c42)}
+.card.fan-card .card-accent{background:linear-gradient(90deg,#4d9fff,#22d3ee)}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.card-title{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.card-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.light-card .card-icon{background:var(--amber-bg)}
+.light-card .card-icon svg{stroke:var(--amber)}
+.fan-card .card-icon{background:var(--blue-bg)}
+.fan-card .card-icon svg{stroke:var(--blue)}
+.badge{font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:.5px;font-family:var(--mono)}
+.badge-off{background:rgba(255,255,255,0.05);color:var(--text3);border:1px solid var(--border)}
+.badge-on-amber{background:rgba(255,181,71,0.12);color:var(--amber);border:1px solid rgba(255,181,71,0.25)}
+.badge-on-blue{background:rgba(77,159,255,0.12);color:var(--blue);border:1px solid rgba(77,159,255,0.25)}
+.badge-on-red{background:rgba(255,95,107,0.12);color:var(--red);border:1px solid rgba(255,95,107,0.25)}
+
+/* ── BULB ── */
+.light-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100px;margin-bottom:1rem;position:relative}
+.bulb-wrap{position:relative;display:inline-block}
+.bulb-halo{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,181,71,0)0%,rgba(255,181,71,0)100%);transition:background 0.5s;pointer-events:none}
+.bulb-wrap.lit .bulb-halo{background:radial-gradient(circle,rgba(255,181,71,0.22)0%,rgba(255,181,71,0)70%)}
+.bulb-svg{width:56px;height:56px}
+.bulb-glass{fill:#1c243a;stroke:#2d3a5a;stroke-width:1.5;transition:fill .4s,stroke .4s}
+.bulb-base{fill:#1c243a;stroke:#2d3a5a;stroke-width:1.5;transition:fill .4s,stroke .4s}
+.bulb-filament{stroke:#2d3a5a;stroke-width:1.5;fill:none;transition:stroke .4s}
+.bulb-shine{fill:rgba(255,255,255,0);transition:fill .4s}
+.bulb-wrap.lit .bulb-glass{fill:#fff8e1;stroke:#ffb547}
+.bulb-wrap.lit .bulb-filament{stroke:#ff9800}
+.bulb-wrap.lit .bulb-shine{fill:rgba(255,255,255,0.6)}
+.bulb-rays{position:absolute;top:0;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .4s}
+.bulb-wrap.lit .bulb-rays{opacity:1;animation:rayPulse 2s ease-in-out infinite}
+@keyframes rayPulse{0%,100%{opacity:1}50%{opacity:.6}}
+.ray-line{stroke:#ffb547;stroke-width:1.5;stroke-linecap:round}
+
+/* Timer bar */
+.timer-track{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;margin-bottom:.8rem;opacity:0;transition:opacity .3s}
+.timer-track.show{opacity:1}
+.timer-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--amber2));border-radius:2px;transition:width .1s linear}
+
+/* ── BUTTON ── */
+.btn{width:100%;padding:11px;border-radius:12px;border:1px solid;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.btn-amber{background:rgba(255,181,71,0.1);border-color:rgba(255,181,71,0.3);color:var(--amber)}
+.btn-amber:hover{background:rgba(255,181,71,0.18);border-color:rgba(255,181,71,0.5);transform:translateY(-1px)}
+.btn-amber:active{transform:scale(.98)}
+
+/* ── FAN ── */
+.fan-visual{display:flex;align-items:center;justify-content:center;height:100px;margin-bottom:1rem}
+.fan-svg-wrap{position:relative;width:72px;height:72px}
+.fan-ring{position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(77,159,255,0.15);opacity:0;transition:opacity .4s}
+.fan-svg-wrap.spinning .fan-ring{opacity:1;animation:ringPulse 1.5s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{opacity:.15}50%{opacity:.4}}
+.fan-rotor{transform-origin:50% 50%;transition:none}
+.fan-spinning-anim{animation:fanTurn var(--spd,600ms) linear infinite}
+@keyframes fanTurn{to{transform:rotate(360deg)}}
+.fan-blade-path{transition:fill .3s,stroke .3s}
+.fan-hub-circle{transition:fill .3s}
+
+/* Slider */
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.slider-label{font-size:11px;color:var(--text3);min-width:64px;font-family:var(--mono)}
+.slider-row input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--card2);outline:none;cursor:pointer}
+.slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--blue);border:2px solid var(--bg);box-shadow:0 0 0 2px rgba(77,159,255,0.3);transition:box-shadow .2s}
+.slider-row input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 4px rgba(77,159,255,0.3)}
+.slider-val{font-size:13px;font-weight:600;color:var(--text);min-width:44px;text-align:right;font-family:var(--mono)}
+.temp-track{height:5px;background:var(--card2);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.temp-fill{height:100%;border-radius:3px;transition:width .3s,background .4s}
+
+/* ── ENERGY PANEL ── */
+.energy-panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.4rem;margin-bottom:1.4rem}
+.panel-title{font-size:10px;font-weight:700;letter-spacing:1.4px;color:var(--text3);text-transform:uppercase;font-family:var(--mono);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.panel-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.energy-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.e-stat{background:var(--card2);border-radius:12px;padding:12px 14px;border:1px solid var(--border)}
+.e-stat-lbl{font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:6px;letter-spacing:.5px}
+.e-stat-val{font-size:20px;font-weight:700;color:var(--text)}
+.e-stat-val.green{color:var(--green)}
+.savings-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;margin-top:14px}
+.savings-lbl{font-size:12px;color:var(--text2)}
+.savings-val{font-size:12px;font-weight:600;color:var(--green);font-family:var(--mono)}
+.savings-track{height:6px;background:var(--card2);border-radius:3px;overflow:hidden}
+.savings-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:3px;transition:width .5s}
+
+/* ── LOG ── */
+.log-panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.4rem}
+.log-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.log-title{font-size:10px;font-weight:700;letter-spacing:1.4px;color:var(--text3);text-transform:uppercase;font-family:var(--mono);display:flex;align-items:center;gap:8px}
+.log-live{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+.log-clear-btn{font-size:11px;color:var(--text3);background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:var(--mono);transition:all .2s}
+.log-clear-btn:hover{color:var(--text2);border-color:var(--border2)}
+.log-list{display:flex;flex-direction:column;gap:4px;max-height:160px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+.log-entry{display:flex;align-items:flex-start;gap:8px;font-size:11px;padding:6px 8px;border-radius:8px;transition:background .2s;font-family:var(--mono)}
+.log-entry:hover{background:rgba(255,255,255,0.03)}
+.log-dot{width:6px;height:6px;border-radius:50%;margin-top:3px;flex-shrink:0}
+.log-dot.light{background:var(--amber)}
+.log-dot.fan{background:var(--blue)}
+.log-dot.off{background:var(--text3)}
+.log-dot.warn{background:var(--red)}
+.log-dot.sys{background:var(--green)}
+.log-time{color:var(--text3);min-width:56px;flex-shrink:0}
+.log-msg{color:var(--text2);line-height:1.5}
+
+/* ── SUB TEXT ── */
+.card-sub{font-size:11px;color:var(--text3);text-align:center;margin-top:6px;font-family:var(--mono);height:16px}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.wrap>*{animation:fadeSlideIn .4s ease both}
+.metrics{animation-delay:.05s}
+.cards{animation-delay:.1s}
+.energy-panel{animation-delay:.15s}
+.log-panel{animation-delay:.2s}
+
+/* PWM badge */
+.pwm-badge{display:inline-flex;align-items:center;gap:5px;background:var(--blue-bg);border:1px solid rgba(77,159,255,0.2);border-radius:8px;padding:3px 9px;font-size:10px;color:var(--blue);font-family:var(--mono);margin-top:6px;transition:all .3s}
+.pwm-val{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="top-bar">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="logo-text">
+        <h1>Smart Energy Home</h1>
+        <p>NCT ShopEye / Arduino Simulation</p>
+      </div>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      System Online
+    </div>
+  </div>
+
+  <!-- METRICS -->
+  <div class="metrics">
+    <div class="metric m-light">
+      <div class="m-lbl">Light</div>
+      <div class="m-val off" id="m-light">OFF</div>
+      <div class="m-unit">PIR · D2 → D3-D5</div>
+    </div>
+    <div class="metric m-temp">
+      <div class="m-lbl">Temperature</div>
+      <div class="m-val on-blue" id="m-temp">25°C</div>
+      <div class="m-unit">LM35 → A0</div>
+    </div>
+    <div class="metric m-fan">
+      <div class="m-lbl">Fan</div>
+      <div class="m-val off" id="m-fan">OFF</div>
+      <div class="m-unit">TIP122 · D9 PWM</div>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+
+    <!-- LIGHT CARD -->
+    <div class="card light-card">
+      <div class="card-accent"></div>
+      <div class="card-hdr">
+        <div class="card-title">
+          <div class="card-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </div>
+          Smart Light
+        </div>
+        <span class="badge badge-off" id="light-badge">STANDBY</span>
+      </div>
+
+      <div class="light-visual">
+        <div class="bulb-wrap" id="bulb-wrap">
+          <div class="bulb-halo"></div>
+          <!-- Ray lines -->
+          <svg class="bulb-rays" width="80" height="30" viewBox="0 0 80 30" style="position:absolute;top:-26px;left:50%;transform:translateX(-50%)">
+            <line class="ray-line" x1="40" y1="28" x2="20" y2="4"/>
+            <line class="ray-line" x1="40" y1="28" x2="40" y2="0"/>
+            <line class="ray-line" x1="40" y1="28" x2="60" y2="4"/>
+            <line class="ray-line" x1="40" y1="28" x2="10" y2="18"/>
+            <line class="ray-line" x1="40" y1="28" x2="70" y2="18"/>
+          </svg>
+          <!-- Bulb SVG -->
+          <svg class="bulb-svg" viewBox="0 0 56 56">
+            <ellipse class="bulb-glass" cx="28" cy="22" rx="16" ry="18"/>
+            <rect class="bulb-base" x="20" y="36" width="16" height="12" rx="3"/>
+            <path class="bulb-filament" d="M22 28 Q25 24 28 28 Q31 32 34 28"/>
+            <ellipse class="bulb-shine" cx="23" cy="16" rx="4" ry="5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="timer-track" id="timer-track">
+        <div class="timer-fill" id="timer-fill" style="width:100%"></div>
+      </div>
+      <div class="card-sub" id="light-sub">কেউ নেই · লাইট বন্ধ</div>
+
+      <button class="btn btn-amber" onclick="triggerMotion()" style="margin-top:12px">
+        মানুষ প্রবেশ করল &nbsp;→
+      </button>
+    </div>
+
+    <!-- FAN CARD -->
+    <div class="card fan-card">
+      <div class="card-accent"></div>
+      <div class="card-hdr">
+        <div class="card-title">
+          <div class="card-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 12c0-3 2.5-5 5-4.5S22 11 19 13c-3 2-3 5.5-1 7s1 4-3 4-4-3-2-5c2-2 0-5-4-4S3 12 5 9s5.5-1 7 1"/><circle cx="12" cy="12" r="1"/></svg>
+          </div>
+          Smart Fan
+        </div>
+        <span class="badge badge-off" id="fan-badge">STANDBY</span>
+      </div>
+
+      <div class="fan-visual">
+        <div class="fan-svg-wrap" id="fan-svg-wrap">
+          <div class="fan-ring"></div>
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <g class="fan-rotor" id="fan-rotor">
+              <!-- 4 blades -->
+              <ellipse class="fan-blade-path" cx="36" cy="16" rx="9" ry="16" fill="#1c243a" stroke="#2d3a5a" stroke-width="1"/>
+              <ellipse class="fan-blade-path" cx="56" cy="36" rx="16" ry="9" fill="#1c243a" stroke="#2d3a5a" stroke-width="1"/>
+              <ellipse class="fan-blade-path" cx="36" cy="56" rx="9" ry="16" fill="#1c243a" stroke="#2d3a5a" stroke-width="1"/>
+              <ellipse class="fan-blade-path" cx="16" cy="36" rx="16" ry="9" fill="#1c243a" stroke="#2d3a5a" stroke-width="1"/>
+              <!-- Hub -->
+              <circle class="fan-hub-circle" cx="36" cy="36" r="8" fill="#141830" stroke="#2d3a5a" stroke-width="1.5"/>
+              <circle cx="36" cy="36" r="3" fill="#4a5568"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <label class="slider-label">তাপমাত্রা</label>
+        <input type="range" id="tempSlider" min="10" max="50" step="1" value="25" oninput="updateTemp(this.value)">
+        <span class="slider-val" id="tempVal">25°C</span>
+      </div>
+      <div class="temp-track">
+        <div class="temp-fill" id="temp-fill" style="width:37%;background:#2d3a5a"></div>
+      </div>
+
+      <div class="card-sub" id="fan-sub">তাপমাত্রা স্বাভাবিক · ফ্যান বন্ধ</div>
+      <div style="text-align:center">
+        <span class="pwm-badge" id="pwm-badge">PWM &nbsp;<span class="pwm-val" id="pwm-val">0</span>/255</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENERGY PANEL -->
+  <div class="energy-panel">
+    <div class="panel-title">Energy Analytics</div>
+    <div class="energy-grid">
+      <div class="e-stat">
+        <div class="e-stat-lbl">LIGHT TRIGGERS</div>
+        <div class="e-stat-val" id="ec-light">0</div>
+      </div>
+      <div class="e-stat">
+        <div class="e-stat-lbl">FAN ACTIVATIONS</div>
+        <div class="e-stat-val" id="ec-fan">0</div>
+      </div>
+      <div class="e-stat">
+        <div class="e-stat-lbl">TIME SAVED</div>
+        <div class="e-stat-val green" id="ec-time">0s</div>
+      </div>
+    </div>
+    <div class="savings-row">
+      <span class="savings-lbl">Energy efficiency score</span>
+      <span class="savings-val" id="eff-val">0%</span>
+    </div>
+    <div class="savings-track">
+      <div class="savings-fill" id="savings-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- LOG -->
+  <div class="log-panel">
+    <div class="log-hdr">
+      <div class="log-title">
+        <span class="log-live"></span>
+        Serial Monitor
+      </div>
+      <button class="log-clear-btn" onclick="clearLog()">clear</button>
+    </div>
+    <div class="log-list" id="log-list">
+      <div class="log-entry">
+        <div class="log-dot sys"></div>
+        <span class="log-time" id="init-t">--:--:--</span>
+        <span class="log-msg">System boot · Arduino ready · Sensors calibrating...</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+var lightOn=false,fanOn=false,lightTimer=null,timerInv=null;
+var lightCount=0,fanCount=0,savedSec=0;
+
+function ts(){return new Date().toLocaleTimeString('en-GB')}
+document.getElementById('init-t').textContent=ts();
+
+function log(msg,type){
+  var e=document.createElement('div');
+  e.className='log-entry';
+  e.innerHTML='<div class="log-dot '+type+'"></div><span class="log-time">'+ts()+'</span><span class="log-msg">'+msg+'</span>';
+  var l=document.getElementById('log-list');
+  l.insertBefore(e,l.firstChild);
+  if(l.children.length>25)l.removeChild(l.lastChild);
+}
+
+function triggerMotion(){
+  if(lightTimer)clearTimeout(lightTimer);
+  if(timerInv)clearInterval(timerInv);
+  if(!lightOn){lightCount++;document.getElementById('ec-light').textContent=lightCount}
+  lightOn=true;
+
+  var bw=document.getElementById('bulb-wrap');
+  bw.classList.add('lit');
+  document.getElementById('light-badge').textContent='ACTIVE';
+  document.getElementById('light-badge').className='badge badge-on-amber';
+  document.getElementById('light-sub').textContent='মানুষ আছে · LED জ্বলছে';
+  document.getElementById('m-light').textContent='ON';
+  document.getElementById('m-light').className='m-val on-amber';
+  log('PIR_SENSOR → HIGH · motion detected · LED [D3,D4,D5] = ON','light');
+
+  var track=document.getElementById('timer-track');
+  var fill=document.getElementById('timer-fill');
+  track.classList.add('show');
+  fill.style.transition='none';fill.style.width='100%';
+  setTimeout(function(){fill.style.transition='width 10s linear';fill.style.width='0%'},30);
+
+  timerInv=setInterval(function(){
+    savedSec++;
+    updateEnergy();
+  },1000);
+
+  lightTimer=setTimeout(function(){
+    lightOn=false;
+    clearInterval(timerInv);
+    bw.classList.remove('lit');
+    document.getElementById('light-badge').textContent='STANDBY';
+    document.getElementById('light-badge').className='badge badge-off';
+    document.getElementById('light-sub').textContent='কেউ নেই · লাইট বন্ধ';
+    document.getElementById('m-light').textContent='OFF';
+    document.getElementById('m-light').className='m-val off';
+    track.classList.remove('show');
+    log('TIMEOUT 10s · no motion · LED [D3,D4,D5] = OFF','off');
+  },10000);
+}
+
+function updateTemp(v){
+  v=parseInt(v);
+  document.getElementById('tempVal').textContent=v+'°C';
+  document.getElementById('m-temp').textContent=v+'°C';
+  document.getElementById('m-temp').className=v>40?'m-val on-red':v>30?'m-val on-amber':'m-val on-blue';
+
+  var pct=Math.round((v-10)/(50-10)*100);
+  var fill=document.getElementById('temp-fill');
+  fill.style.width=pct+'%';
+  fill.style.background=v>40?'#ff5f6b':v>30?'linear-gradient(90deg,#ffb547,#ff7c42)':'linear-gradient(90deg,#4d9fff,#22d3ee)';
+
+  var rotor=document.getElementById('fan-rotor');
+  var wrap=document.getElementById('fan-svg-wrap');
+  var pwm=Math.round(v>30?((v-30)/(50-30))*155+100:0);
+  document.getElementById('pwm-val').textContent=pwm;
+
+  if(v>30){
+    var spd=Math.round(600-((v-30)/(50-30))*(600-150));
+    rotor.style.animation='fanTurn '+spd+'ms linear infinite';
+    wrap.classList.add('spinning');
+    document.querySelectorAll('.fan-blade-path').forEach(function(b){
+      b.setAttribute('fill',v>40?'#ff3a4a22':'#4d9fff22');
+      b.setAttribute('stroke',v>40?'#ff5f6b':'#4d9fff');
+    });
+    document.querySelector('.fan-hub-circle').setAttribute('fill',v>40?'#2a1020':'#0f1e30');
+    document.getElementById('fan-badge').textContent=v+'°C · RUNNING';
+    document.getElementById('fan-badge').className=v>40?'badge badge-on-red':'badge badge-on-blue';
+    document.getElementById('fan-sub').textContent='তাপমাত্রা বেশি · ফ্যান চলছে';
+    document.getElementById('m-fan').textContent='ON';
+    document.getElementById('m-fan').className=v>40?'m-val on-red':'m-val on-blue';
+    if(!fanOn){fanOn=true;fanCount++;document.getElementById('ec-fan').textContent=fanCount;log('LM35_SENSOR → '+v+'°C > 30°C · FAN [D9 PWM='+pwm+'] = ON','fan')}
+  } else {
+    rotor.style.animation='none';
+    wrap.classList.remove('spinning');
+    document.querySelectorAll('.fan-blade-path').forEach(function(b){
+      b.setAttribute('fill','#1c243a');b.setAttribute('stroke','#2d3a5a');
+    });
+    document.querySelector('.fan-hub-circle').setAttribute('fill','#141830');
+    document.getElementById('fan-badge').textContent='STANDBY';
+    document.getElementById('fan-badge').className='badge badge-off';
+    document.getElementById('fan-sub').textContent='তাপমাত্রা স্বাভাবিক · ফ্যান বন্ধ';
+    document.getElementById('m-fan').textContent='OFF';
+    document.getElementById('m-fan').className='m-val off';
+    if(fanOn){fanOn=false;log('LM35_SENSOR → '+v+'°C ≤ 30°C · FAN [D9 PWM=0] = OFF','off')}
+  }
+}
+
+function updateEnergy(){
+  var m=Math.floor(savedSec/60),s=savedSec%60;
+  document.getElementById('ec-time').textContent=m>0?m+'m '+s+'s':s+'s';
+  var pct=Math.min(Math.round(savedSec/600*100),100);
+  document.getElementById('savings-fill').style.width=pct+'%';
+  document.getElementById('eff-val').textContent=pct+'%';
+}
+
+function clearLog(){
+  document.getElementById('log-list').innerHTML='';
+  log('LOG CLEARED · system running','sys');
+}
+</script>
+</body>
+</html>
