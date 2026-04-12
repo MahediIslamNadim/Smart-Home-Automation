@@ -5,6 +5,31 @@ Smart Energy Saving Smart Home automation system.
 
 > **ষষ্ঠ শ্রেণীর বিজ্ঞান প্রজেক্ট** — Arduino দিয়ে তৈরি একটি স্মার্ট হোম সিস্টেম যা PIR Motion Sensor এবং Temperature Sensor ব্যবহার করে বিদ্যুৎ সাশ্রয় করে।
 
+[![Live Simulation](https://img.shields.io/badge/🚀%20Live%20Simulation-Click%20Here-4d9fff?style=for-the-badge)](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html)
+[![Circuit Diagram](https://img.shields.io/badge/🔌%20Circuit%20Diagram-View-ffb547?style=for-the-badge)](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/Arduino%20Uno%20Circuit%20Diagram.jpeg)
+[![GitHub](https://img.shields.io/badge/GitHub-MahediIslamNadim-181717?style=for-the-badge&logo=github)](https://github.com/MahediIslamNadim/Smart-Home-Automation)
+
+---
+
+## 🖼️ Circuit Diagram
+
+[![Arduino Uno Circuit Diagram](https://github.com/MahediIslamNadim/Smart-Home-Automation/raw/main/Arduino%20Uno%20Circuit%20Diagram.jpeg)](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/Arduino%20Uno%20Circuit%20Diagram.jpeg)
+
+> ক্লিক করলে full size-এ দেখা যাবে।
+
+---
+
+## 🎮 Live Simulation
+
+> Browser-এ সরাসরি প্রজেক্টটি test করতে নিচের link-এ যাও:
+
+👉 **[Smart Home Working Simulation — Click to Open](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html)**
+
+**কিভাবে use করবে:**
+- **"মানুষ প্রবেশ করল"** বাটনে click করো → লাইট জ্বলবে, ১০ সেকেন্ড পর নিজে বন্ধ হবে
+- **Temperature Slider** ৩০°C এর উপরে নিয়ে যাও → ফ্যান চালু হবে
+- **System Log** দেখো — প্রতিটা sensor event record হচ্ছে
+
 ---
 
 ## 📋 প্রজেক্ট পরিচিতি
@@ -173,13 +198,18 @@ void loop() {
 ## 📁 ফাইল Structure
 
 ```
-Smart-Energy-Saving-Home/
+Smart-Home-Automation/                          ← GitHub Repository
 │
-├── README.md                    ← এই ফাইল
-├── smart_home_premium.html      ← Browser Simulation (Premium UI)
-└── arduino_code/
-    └── smart_home.ino           ← Arduino Source Code
+├── README.md                                   ← এই ফাইল
+├── smart_home_working_Simulation.html          ← Browser Simulation (Premium UI)
+└── Arduino Uno Circuit Diagram.jpeg           ← Circuit Diagram Image
 ```
+
+| ফাইল | Link | বিবরণ |
+|------|------|-------|
+| `README.md` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/README.md) | প্রজেক্টের সম্পূর্ণ documentation |
+| `smart_home_working_Simulation.html` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html) | Browser simulation |
+| `Arduino Uno Circuit Diagram.jpeg` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/Arduino%20Uno%20Circuit%20Diagram.jpeg) | Hardware circuit diagram |
 
 ---
 
@@ -187,9 +217,15 @@ Smart-Energy-Saving-Home/
 
 ### Simulation চালানো (Browser)
 
-1. `smart_home_premium.html` ফাইলটি যেকোনো browser-এ open করো
-2. **"মানুষ প্রবেশ করল"** বাটনে click করলে লাইট জ্বলবে, ১০ সেকেন্ড পর নিজে নিজে বন্ধ হবে
-3. **Temperature Slider** বাড়ালে ৩০°C এর উপরে গেলে ফ্যান চালু হবে
+**Option 1 — GitHub থেকে সরাসরি:**
+1. এই link-এ যাও → [smart_home_working_Simulation.html](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html)
+2. **"Raw"** বাটনে click করো
+3. Browser-এ নতুন tab-এ simulation চলবে
+
+**Option 2 — Download করে:**
+1. File টি download করো
+2. যেকোনো browser-এ open করো (Chrome / Firefox / Edge)
+3. Internet ছাড়াও চলবে!
 
 ### Real Arduino-তে চালানো
 
@@ -263,6 +299,9 @@ tempC   = voltage × 100
 **ষষ্ঠ শ্রেণী বিজ্ঞান প্রজেক্ট**
 Simulation UI powered by HTML · CSS · JavaScript
 Hardware powered by Arduino Uno
+
+**GitHub:** [@MahediIslamNadim](https://github.com/MahediIslamNadim)
+**Repository:** [Smart-Home-Automation](https://github.com/MahediIslamNadim/Smart-Home-Automation)
 
 ---
 
