@@ -5,7 +5,7 @@ Smart Energy Saving Smart Home automation system.
 
 > **ষষ্ঠ শ্রেণীর বিজ্ঞান প্রজেক্ট** — Arduino দিয়ে তৈরি একটি স্মার্ট হোম সিস্টেম যা PIR Motion Sensor এবং Temperature Sensor ব্যবহার করে বিদ্যুৎ সাশ্রয় করে।
 
-[![Live Simulation](https://img.shields.io/badge/🚀%20Live%20Simulation-Click%20Here-4d9fff?style=for-the-badge)](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html)
+[![Live Simulation](https://img.shields.io/badge/🚀%20Live%20Simulation-Click%20Here-4d9fff?style=for-the-badge)](https://hilarious-llama-bad1c4.netlify.app/)
 [![Circuit Diagram](https://img.shields.io/badge/🔌%20Circuit%20Diagram-View-ffb547?style=for-the-badge)](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/Arduino%20Uno%20Circuit%20Diagram.jpeg)
 [![GitHub](https://img.shields.io/badge/GitHub-MahediIslamNadim-181717?style=for-the-badge&logo=github)](https://github.com/MahediIslamNadim/Smart-Home-Automation)
 
