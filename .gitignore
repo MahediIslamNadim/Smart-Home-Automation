@@ -1,0 +1,19 @@
+# Arduino / Embedded builds
+*.o
+*.a
+*.elf
+*.hex
+*.bin
+build/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

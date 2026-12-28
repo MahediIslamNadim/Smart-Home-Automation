@@ -1,12 +1,10 @@
-# Smart-Home-Automation
-Smart Energy Saving Smart Home automation system.
+# 🏠 Smart Energy Saving Home (`Smart-Home-Automation`)
 
-# 🏠 Smart Energy Saving Home
-
-> **ষষ্ঠ শ্রেণীর বিজ্ঞান প্রজেক্ট** — Arduino দিয়ে তৈরি একটি স্মার্ট হোম সিস্টেম যা PIR Motion Sensor এবং Temperature Sensor ব্যবহার করে বিদ্যুৎ সাশ্রয় করে।
+> **ষষ্ঠ শ্রেণীর বিজ্ঞান প্রজেক্ট** — Arduino Uno দিয়ে তৈরি একটি স্মার্ট হোম সিস্টেম যা PIR Motion Sensor এবং LM35 Temperature Sensor ব্যবহার করে বিদ্যুৎ সাশ্রয় করে।
 
 [![Live Simulation](https://img.shields.io/badge/🚀%20Live%20Simulation-Click%20Here-4d9fff?style=for-the-badge)](https://hilarious-llama-bad1c4.netlify.app/)
 [![Circuit Diagram](https://img.shields.io/badge/🔌%20Circuit%20Diagram-View-ffb547?style=for-the-badge)](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/Arduino%20Uno%20Circuit%20Diagram.jpeg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-MahediIslamNadim-181717?style=for-the-badge&logo=github)](https://github.com/MahediIslamNadim/Smart-Home-Automation)
 
 ---
@@ -23,7 +21,7 @@ Smart Energy Saving Smart Home automation system.
 
 > Browser-এ সরাসরি প্রজেক্টটি test করতে নিচের link-এ যাও:
 
-👉 **[Smart Home Working Simulation — Click to show Damo](https://hilarious-llama-bad1c4.netlify.app)**
+👉 **[Smart Home Working Simulation — Click to view Live Demo](https://hilarious-llama-bad1c4.netlify.app)**
 
 **কিভাবে use করবে:**
 - **"মানুষ প্রবেশ করল"** বাটনে click করো → লাইট জ্বলবে, ১০ সেকেন্ড পর নিজে বন্ধ হবে
@@ -73,7 +71,7 @@ Smart Energy Saving Smart Home automation system.
 
 ### Smart Light System (PIR + LED)
 
-```
+```text
 PIR Sensor (HC-SR501)
 ├── VCC  ──────────────── Arduino 5V
 ├── GND  ──────────────── Arduino GND
@@ -88,7 +86,7 @@ LED Lights
 
 ### Smart Fan System (LM35 + TIP122 + Fan)
 
-```
+```text
 LM35 Temperature Sensor
 ├── VCC  ──────────────── Arduino 5V
 ├── GND  ──────────────── Arduino GND
@@ -197,12 +195,13 @@ void loop() {
 
 ## 📁 ফাইল Structure
 
-```
-Smart-Home-Automation/                          ← GitHub Repository
-│
-├── README.md                                   ← এই ফাইল
-├── smart_home_working_Simulation.html          ← Browser Simulation (Premium UI)
-└── Arduino Uno Circuit Diagram.jpeg           ← Circuit Diagram Image
+```text
+Smart-Home-Automation/
+├── README.md                              # প্রজেক্টের সম্পূর্ণ ডকুমেন্টেশন
+├── smart_home_working_Simulation.html     # Browser Simulation (Premium UI)
+├── Arduino Uno Circuit Diagram.jpeg       # Hardware Circuit Diagram
+├── .gitignore                             # Repository ignore rules
+└── LICENSE                                # MIT License
 ```
 
 | ফাইল | Link | বিবরণ |
@@ -210,6 +209,7 @@ Smart-Home-Automation/                          ← GitHub Repository
 | `README.md` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/README.md) | প্রজেক্টের সম্পূর্ণ documentation |
 | `smart_home_working_Simulation.html` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html) | Browser simulation |
 | `Arduino Uno Circuit Diagram.jpeg` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/Arduino%20Uno%20Circuit%20Diagram.jpeg) | Hardware circuit diagram |
+| `LICENSE` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/LICENSE) | MIT License |
 
 ---
 
@@ -217,13 +217,11 @@ Smart-Home-Automation/                          ← GitHub Repository
 
 ### Simulation চালানো (Browser)
 
-**Option 1 — GitHub থেকে সরাসরি:**
-1. এই link-এ যাও → [smart_home_working_Simulation.html](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html)
-2. **"Raw"** বাটনে click করো
-3. Browser-এ নতুন tab-এ simulation চলবে
+**Option 1 — Live Hosted Demo:**
+- সরাসরি ব্রাউজারে ওপেন করো: [hilarious-llama-bad1c4.netlify.app](https://hilarious-llama-bad1c4.netlify.app/)
 
-**Option 2 — Download করে:**
-1. File টি download করো
+**Option 2 — Local Offline:**
+1. রিপোজিটরি ক্লোন বা [`smart_home_working_Simulation.html`](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html) ডাউনলোড করো
 2. যেকোনো browser-এ open করো (Chrome / Firefox / Edge)
 3. Internet ছাড়াও চলবে!
 
@@ -231,7 +229,7 @@ Smart-Home-Automation/                          ← GitHub Repository
 
 1. [Arduino IDE](https://www.arduino.cc/en/software) download করো
 2. সার্কিট উপরের diagram অনুযায়ী তৈরি করো
-3. `smart_home.ino` ফাইলটি Arduino IDE-তে open করো
+3. উপরের Arduino কোডটি কপি করে Arduino IDE-তে নতুন sketch (`smart_home.ino`) হিসেবে সেভ করো
 4. Arduino Uno-কে USB দিয়ে computer-এ connect করো
 5. **Upload** বাটন চাপো
 6. Serial Monitor খুলে দেখো (Baud rate: 9600)
@@ -242,7 +240,7 @@ Smart-Home-Automation/                          ← GitHub Repository
 
 ### Smart Light Logic
 
-```
+```text
 PIR Sensor → মানুষ detect করলে D2 = HIGH
     ↓
 Arduino → LED [D3, D4, D5] = ON
@@ -254,7 +252,7 @@ Arduino → LED [D3, D4, D5] = ON
 
 ### Smart Fan Logic
 
-```
+```text
 LM35 Sensor → তাপমাত্রা → A0 pin → Analog Value
     ↓
 Arduino → Voltage → Temperature (°C) convert
@@ -269,7 +267,7 @@ Temperature ≤ 30°C → Fan OFF
 
 ## 📐 LM35 Temperature Calculation
 
-```
+```text
 Analog Value  → Voltage  → Temperature
 
 voltage = analogValue × (5.0 ÷ 1023)
@@ -296,16 +294,15 @@ tempC   = voltage × 100
 
 ## 👨‍🔬 তৈরিকারক
 
-**ষষ্ঠ শ্রেণী বিজ্ঞান প্রজেক্ট**
-Simulation UI powered by HTML · CSS · JavaScript
+**ষষ্ঠ শ্রেণী বিজ্ঞান প্রজেক্ট**  
+Simulation UI powered by HTML · CSS · JavaScript  
 Hardware powered by Arduino Uno
 
-**GitHub:** [@MahediIslamNadim](https://github.com/MahediIslamNadim)
+**GitHub:** [@MahediIslamNadim](https://github.com/MahediIslamNadim)  
 **Repository:** [Smart-Home-Automation](https://github.com/MahediIslamNadim/Smart-Home-Automation)
 
 ---
 
 ## 📄 License
 
-This project is made for educational purposes.
-Feel free to use, modify, and learn from it! 🚀
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details. Feel free to use, modify, and learn from it! 🚀
