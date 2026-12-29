@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -198,6 +197,16 @@ body::before{
 /* PWM badge */
 .pwm-badge{display:inline-flex;align-items:center;gap:5px;background:var(--blue-bg);border:1px solid rgba(77,159,255,0.2);border-radius:8px;padding:3px 9px;font-size:10px;color:var(--blue);font-family:var(--mono);margin-top:6px;transition:all .3s}
 .pwm-val{font-weight:700}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .wrap{padding:1.2rem .9rem 2rem}
+  .top-bar{margin-bottom:1.5rem}
+  .metrics{grid-template-columns:1fr;gap:10px}
+  .cards{grid-template-columns:1fr}
+  .energy-grid{grid-template-columns:1fr}
+  .m-val{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -207,7 +216,7 @@ body::before{
   <div class="top-bar">
     <div class="logo">
       <div class="logo-icon">
-        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       </div>
       <div class="logo-text">
         <h1>Smart Energy Home</h1>
@@ -248,7 +257,7 @@ body::before{
       <div class="card-hdr">
         <div class="card-title">
           <div class="card-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           </div>
           Smart Light
         </div>
@@ -259,7 +268,7 @@ body::before{
         <div class="bulb-wrap" id="bulb-wrap">
           <div class="bulb-halo"></div>
           <!-- Ray lines -->
-          <svg class="bulb-rays" width="80" height="30" viewBox="0 0 80 30" style="position:absolute;top:-26px;left:50%;transform:translateX(-50%)">
+          <svg class="bulb-rays" width="80" height="30" viewBox="0 0 80 30" style="position:absolute;top:-26px;left:50%;transform:translateX(-50%)" aria-hidden="true">
             <line class="ray-line" x1="40" y1="28" x2="20" y2="4"/>
             <line class="ray-line" x1="40" y1="28" x2="40" y2="0"/>
             <line class="ray-line" x1="40" y1="28" x2="60" y2="4"/>
@@ -267,7 +276,7 @@ body::before{
             <line class="ray-line" x1="40" y1="28" x2="70" y2="18"/>
           </svg>
           <!-- Bulb SVG -->
-          <svg class="bulb-svg" viewBox="0 0 56 56">
+          <svg class="bulb-svg" viewBox="0 0 56 56" aria-hidden="true">
             <ellipse class="bulb-glass" cx="28" cy="22" rx="16" ry="18"/>
             <rect class="bulb-base" x="20" y="36" width="16" height="12" rx="3"/>
             <path class="bulb-filament" d="M22 28 Q25 24 28 28 Q31 32 34 28"/>
@@ -279,9 +288,9 @@ body::before{
       <div class="timer-track" id="timer-track">
         <div class="timer-fill" id="timer-fill" style="width:100%"></div>
       </div>
-      <div class="card-sub" id="light-sub">কেউ নেই · লাইট বন্ধ</div>
+      <div class="card-sub" id="light-sub" aria-live="polite">কেউ নেই · লাইট বন্ধ</div>
 
-      <button class="btn btn-amber" onclick="triggerMotion()" style="margin-top:12px">
+      <button type="button" class="btn btn-amber" onclick="triggerMotion()" style="margin-top:12px">
         মানুষ প্রবেশ করল &nbsp;→
       </button>
     </div>
@@ -292,7 +301,7 @@ body::before{
       <div class="card-hdr">
         <div class="card-title">
           <div class="card-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 12c0-3 2.5-5 5-4.5S22 11 19 13c-3 2-3 5.5-1 7s1 4-3 4-4-3-2-5c2-2 0-5-4-4S3 12 5 9s5.5-1 7 1"/><circle cx="12" cy="12" r="1"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M12 12c0-3 2.5-5 5-4.5S22 11 19 13c-3 2-3 5.5-1 7s1 4-3 4-4-3-2-5c2-2 0-5-4-4S3 12 5 9s5.5-1 7 1"/><circle cx="12" cy="12" r="1"/></svg>
           </div>
           Smart Fan
         </div>
@@ -302,7 +311,7 @@ body::before{
       <div class="fan-visual">
         <div class="fan-svg-wrap" id="fan-svg-wrap">
           <div class="fan-ring"></div>
-          <svg width="72" height="72" viewBox="0 0 72 72">
+          <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
             <g class="fan-rotor" id="fan-rotor">
               <!-- 4 blades -->
               <ellipse class="fan-blade-path" cx="36" cy="16" rx="9" ry="16" fill="#1c243a" stroke="#2d3a5a" stroke-width="1"/>
@@ -318,7 +327,7 @@ body::before{
       </div>
 
       <div class="slider-row">
-        <label class="slider-label">তাপমাত্রা</label>
+        <label class="slider-label" for="tempSlider">তাপমাত্রা</label>
         <input type="range" id="tempSlider" min="10" max="50" step="1" value="25" oninput="updateTemp(this.value)">
         <span class="slider-val" id="tempVal">25°C</span>
       </div>
@@ -326,7 +335,7 @@ body::before{
         <div class="temp-fill" id="temp-fill" style="width:37%;background:#2d3a5a"></div>
       </div>
 
-      <div class="card-sub" id="fan-sub">তাপমাত্রা স্বাভাবিক · ফ্যান বন্ধ</div>
+      <div class="card-sub" id="fan-sub" aria-live="polite">তাপমাত্রা স্বাভাবিক · ফ্যান বন্ধ</div>
       <div style="text-align:center">
         <span class="pwm-badge" id="pwm-badge">PWM &nbsp;<span class="pwm-val" id="pwm-val">0</span>/255</span>
       </div>
@@ -346,7 +355,7 @@ body::before{
         <div class="e-stat-val" id="ec-fan">0</div>
       </div>
       <div class="e-stat">
-        <div class="e-stat-lbl">TIME SAVED</div>
+        <div class="e-stat-lbl">STANDBY SAVED</div>
         <div class="e-stat-val green" id="ec-time">0s</div>
       </div>
     </div>
@@ -366,9 +375,9 @@ body::before{
         <span class="log-live"></span>
         Serial Monitor
       </div>
-      <button class="log-clear-btn" onclick="clearLog()">clear</button>
+      <button type="button" class="log-clear-btn" onclick="clearLog()">clear</button>
     </div>
-    <div class="log-list" id="log-list">
+    <div class="log-list" id="log-list" aria-live="polite">
       <div class="log-entry">
         <div class="log-dot sys"></div>
         <span class="log-time" id="init-t">--:--:--</span>
@@ -380,16 +389,34 @@ body::before{
 </div>
 
 <script>
-var lightOn=false,fanOn=false,lightTimer=null,timerInv=null;
-var lightCount=0,fanCount=0,savedSec=0;
+var lightOn=false,fanOn=false,lightTimer=null,timerRaf=null;
+var lightCount=0,fanCount=0,savedSec=0,totalSec=0;
 
 function ts(){return new Date().toLocaleTimeString('en-GB')}
 document.getElementById('init-t').textContent=ts();
 
 function log(msg,type){
+  var allowedTypes=['light','fan','off','warn','sys'];
+  var safeType=allowedTypes.indexOf(type)!==-1?type:'sys';
+
   var e=document.createElement('div');
   e.className='log-entry';
-  e.innerHTML='<div class="log-dot '+type+'"></div><span class="log-time">'+ts()+'</span><span class="log-msg">'+msg+'</span>';
+
+  var dot=document.createElement('div');
+  dot.className='log-dot '+safeType;
+
+  var timeEl=document.createElement('span');
+  timeEl.className='log-time';
+  timeEl.textContent=ts();
+
+  var msgEl=document.createElement('span');
+  msgEl.className='log-msg';
+  msgEl.textContent=msg;
+
+  e.appendChild(dot);
+  e.appendChild(timeEl);
+  e.appendChild(msgEl);
+
   var l=document.getElementById('log-list');
   l.insertBefore(e,l.firstChild);
   if(l.children.length>25)l.removeChild(l.lastChild);
@@ -397,7 +424,7 @@ function log(msg,type){
 
 function triggerMotion(){
   if(lightTimer)clearTimeout(lightTimer);
-  if(timerInv)clearInterval(timerInv);
+  if(timerRaf)cancelAnimationFrame(timerRaf);
   if(!lightOn){lightCount++;document.getElementById('ec-light').textContent=lightCount}
   lightOn=true;
 
@@ -413,17 +440,16 @@ function triggerMotion(){
   var track=document.getElementById('timer-track');
   var fill=document.getElementById('timer-fill');
   track.classList.add('show');
-  fill.style.transition='none';fill.style.width='100%';
-  setTimeout(function(){fill.style.transition='width 10s linear';fill.style.width='0%'},30);
-
-  timerInv=setInterval(function(){
-    savedSec++;
-    updateEnergy();
-  },1000);
+  fill.style.transition='none';
+  fill.style.width='100%';
+  void fill.offsetWidth;
+  timerRaf=requestAnimationFrame(function(){
+    fill.style.transition='width 10s linear';
+    fill.style.width='0%';
+  });
 
   lightTimer=setTimeout(function(){
     lightOn=false;
-    clearInterval(timerInv);
     bw.classList.remove('lit');
     document.getElementById('light-badge').textContent='STANDBY';
     document.getElementById('light-badge').className='badge badge-off';
@@ -436,7 +462,7 @@ function triggerMotion(){
 }
 
 function updateTemp(v){
-  v=parseInt(v);
+  v=parseInt(v,10);
   document.getElementById('tempVal').textContent=v+'°C';
   document.getElementById('m-temp').textContent=v+'°C';
   document.getElementById('m-temp').className=v>40?'m-val on-red':v>30?'m-val on-amber':'m-val on-blue';
@@ -483,15 +509,22 @@ function updateTemp(v){
 }
 
 function updateEnergy(){
+  totalSec++;
+  if(!lightOn && !fanOn){
+    savedSec++;
+  }
   var m=Math.floor(savedSec/60),s=savedSec%60;
   document.getElementById('ec-time').textContent=m>0?m+'m '+s+'s':s+'s';
-  var pct=Math.min(Math.round(savedSec/600*100),100);
+  var pct=totalSec>0?Math.round((savedSec/totalSec)*100):0;
   document.getElementById('savings-fill').style.width=pct+'%';
   document.getElementById('eff-val').textContent=pct+'%';
 }
 
+setInterval(updateEnergy,1000);
+
 function clearLog(){
-  document.getElementById('log-list').innerHTML='';
+  var list=document.getElementById('log-list');
+  while(list.firstChild){list.removeChild(list.firstChild)}
   log('LOG CLEARED · system running','sys');
 }
 </script>
