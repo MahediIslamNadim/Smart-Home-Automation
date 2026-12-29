@@ -41,10 +41,10 @@
 
 ## ✨ Features
 
-- 🔦 PIR sensor দিয়ে automatic light control
-- 🌡️ Temperature-based automatic fan speed control (PWM)
-- ⚡ Real-time energy saving tracking
-- 📊 Live simulation dashboard (browser-এ চলে)
+- 🔦 PIR sensor দিয়ে non-blocking automatic light control
+- 🌡️ Temperature-based automatic fan speed control (PWM + hysteresis + 8-sample averaging)
+- ⚡ Real-time standby energy saving tracking
+- 📊 Live simulation dashboard (browser-এ চলে, mobile-responsive)
 - 🖥️ Serial Monitor-style system log
 - 🌙 Dark theme premium UI
 
@@ -61,6 +61,7 @@
 | Resistor | 220Ω | 3 | LED-এর জন্য |
 | Transistor | TIP122 | 1 | ফ্যান চালানোর জন্য |
 | Resistor | 1kΩ | 1 | Transistor Base-এর জন্য |
+| Flyback Diode *(recommended)* | 1N4007 | 1 | DC Fan-এর inductive spike থেকে TIP122 রক্ষা করে |
 | DC Fan | Mini 5V Fan | 1 | রুম ঠান্ডা রাখে |
 | Jumper Wires | Male-to-Male | 20+ | সংযোগের জন্য |
 | Breadboard | Standard | 1 | Circuit তৈরির জন্য |
@@ -97,99 +98,16 @@ TIP122 Transistor
 ├── Collector ──────────── Fan  (–) Negative
 └── Emitter   ──────────── Arduino GND
 
-DC Fan
-├── (+) Positive ──────── Arduino 5V
-└── (–) Negative ──────── TIP122 Collector
+DC Fan (with optional 1N4007 flyback diode across + and –)
+├── (+) Positive ──────── Arduino 5V  (Diode Cathode / stripe)
+└── (–) Negative ──────── TIP122 Collector  (Diode Anode)
 ```
 
 ---
 
 ## 💻 Arduino Code
 
-```cpp
-// ============================================
-//   Smart Energy Saving Home
-//   Class 6 Science Project
-// ============================================
-
-// Pin Definitions
-const int PIR_PIN  = 2;
-const int LED1     = 3;
-const int LED2     = 4;
-const int LED3     = 5;
-const int FAN_PIN  = 9;   // PWM pin
-const int LM35_PIN = A0;
-
-// Settings
-const float TEMP_THRESHOLD = 30.0;   // °C
-const int   MOTION_TIMEOUT = 10000;  // 10 seconds
-
-// Variables
-bool motionDetected = false;
-unsigned long lastMotionTime = 0;
-
-void setup() {
-  Serial.begin(9600);
-  pinMode(PIR_PIN, INPUT);
-  pinMode(LED1, OUTPUT);
-  pinMode(LED2, OUTPUT);
-  pinMode(LED3, OUTPUT);
-  pinMode(FAN_PIN, OUTPUT);
-
-  // সব বন্ধ করে শুরু
-  digitalWrite(LED1, LOW);
-  digitalWrite(LED2, LOW);
-  digitalWrite(LED3, LOW);
-  analogWrite(FAN_PIN, 0);
-
-  Serial.println("=== Smart Home System Ready ===");
-  delay(2000); // PIR warm-up
-}
-
-void loop() {
-  // --- Smart Light ---
-  int pirValue = digitalRead(PIR_PIN);
-
-  if (pirValue == HIGH) {
-    motionDetected = true;
-    lastMotionTime = millis();
-    digitalWrite(LED1, HIGH);
-    digitalWrite(LED2, HIGH);
-    digitalWrite(LED3, HIGH);
-    Serial.println("[LIGHT] Motion → ON");
-  }
-
-  if (motionDetected && (millis() - lastMotionTime > MOTION_TIMEOUT)) {
-    motionDetected = false;
-    digitalWrite(LED1, LOW);
-    digitalWrite(LED2, LOW);
-    digitalWrite(LED3, LOW);
-    Serial.println("[LIGHT] Timeout → OFF");
-  }
-
-  // --- Smart Fan ---
-  int   raw   = analogRead(LM35_PIN);
-  float volts = raw * (5.0 / 1023.0);
-  float tempC = volts * 100.0;
-
-  Serial.print("[TEMP] ");
-  Serial.print(tempC, 1);
-  Serial.println("°C");
-
-  if (tempC >= TEMP_THRESHOLD) {
-    int speed = map(tempC, TEMP_THRESHOLD, 50, 100, 255);
-    speed = constrain(speed, 100, 255);
-    analogWrite(FAN_PIN, speed);
-    Serial.print("[FAN] ON PWM=");
-    Serial.println(speed);
-  } else {
-    analogWrite(FAN_PIN, 0);
-    Serial.println("[FAN] OFF");
-  }
-
-  delay(500);
-}
-```
+সরাসরি Arduino IDE-তে ওপেন করার জন্য সম্পূর্ণ স্কেচটি [`smart_home/smart_home.ino`](smart_home/smart_home.ino) ফাইলে রাখা আছে। এতে non-blocking `millis()` লুপ, 8-sample LM35 averaging এবং 29°C–30°C hysteresis যুক্ত করা হয়েছে যাতে ফ্যান দ্রুত ON/OFF না হয়।
 
 ---
 
@@ -197,6 +115,8 @@ void loop() {
 
 ```text
 Smart-Home-Automation/
+├── smart_home/
+│   └── smart_home.ino                     # Arduino Uno Sketch (Non-blocking + Hysteresis)
 ├── README.md                              # প্রজেক্টের সম্পূর্ণ ডকুমেন্টেশন
 ├── smart_home_working_Simulation.html     # Browser Simulation (Premium UI)
 ├── Arduino Uno Circuit Diagram.jpeg       # Hardware Circuit Diagram
@@ -206,6 +126,7 @@ Smart-Home-Automation/
 
 | ফাইল | Link | বিবরণ |
 |------|------|-------|
+| `smart_home/smart_home.ino` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home/smart_home.ino) | Arduino Uno firmware sketch |
 | `README.md` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/README.md) | প্রজেক্টের সম্পূর্ণ documentation |
 | `smart_home_working_Simulation.html` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/smart_home_working_Simulation.html) | Browser simulation |
 | `Arduino Uno Circuit Diagram.jpeg` | [View](https://github.com/MahediIslamNadim/Smart-Home-Automation/blob/main/Arduino%20Uno%20Circuit%20Diagram.jpeg) | Hardware circuit diagram |
@@ -229,7 +150,7 @@ Smart-Home-Automation/
 
 1. [Arduino IDE](https://www.arduino.cc/en/software) download করো
 2. সার্কিট উপরের diagram অনুযায়ী তৈরি করো
-3. উপরের Arduino কোডটি কপি করে Arduino IDE-তে নতুন sketch (`smart_home.ino`) হিসেবে সেভ করো
+3. এই রিপোজিটরি ক্লোন করে Arduino IDE-তে [`smart_home/smart_home.ino`](smart_home/smart_home.ino) ওপেন করো
 4. Arduino Uno-কে USB দিয়ে computer-এ connect করো
 5. **Upload** বাটন চাপো
 6. Serial Monitor খুলে দেখো (Baud rate: 9600)
@@ -253,12 +174,12 @@ Arduino → LED [D3, D4, D5] = ON
 ### Smart Fan Logic
 
 ```text
-LM35 Sensor → তাপমাত্রা → A0 pin → Analog Value
+LM35 Sensor → তাপমাত্রা → A0 pin → 8-sample Average Analog Value
     ↓
 Arduino → Voltage → Temperature (°C) convert
     ↓
-Temperature > 30°C → TIP122 Transistor → Fan ON (PWM speed)
-Temperature ≤ 30°C → Fan OFF
+Temperature ≥ 30°C → TIP122 Transistor → Fan ON (PWM speed 100–255)
+Temperature < 29°C → Fan OFF (Hysteresis prevents chatter)
     ↓
 বিদ্যুৎ সাশ্রয় ✅
 ```
@@ -270,12 +191,12 @@ Temperature ≤ 30°C → Fan OFF
 ```text
 Analog Value  → Voltage  → Temperature
 
-voltage = analogValue × (5.0 ÷ 1023)
+voltage = analogValue × (5.0 ÷ 1024)
 tempC   = voltage × 100
 
 উদাহরণ:
   analogValue = 102
-  voltage     = 102 × (5.0 ÷ 1023) = 0.498V
+  voltage     = 102 × (5.0 ÷ 1024) = 0.498V
   tempC       = 0.498 × 100 = 49.8°C
 ```
 
