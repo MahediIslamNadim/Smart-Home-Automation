@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=smart_home_working_Simulation.html">
+  <title>Smart Energy Saving Home — Live Simulation</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #141b33;
+      --border: #243055;
+      --text: #e6ecff;
+      --muted: #9aa7cc;
+      --accent: #4d9fff;
+      --accent-hover: #73b4ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #152142 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    h1 { font-size: 1.35rem; margin-bottom: 10px; }
+    p { color: var(--muted); line-height: 1.55; margin-bottom: 20px; font-size: 0.96rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    a.btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    a.btn-primary { background: var(--accent); color: #061022; }
+    a.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    a.btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    a.btn-secondary:hover { border-color: var(--accent); }
+  </style>
+  <script>
+    window.location.replace("smart_home_working_Simulation.html");
+  </script>
+</head>
+<body>
+  <main class="card">
+    <h1>Smart Energy Saving Home</h1>
+    <p>
+      Interactive Arduino Uno simulation-এ রিডাইরেক্ট করা হচ্ছে। স্বয়ংক্রিয়ভাবে না খুললে নিচের বাটনে ক্লিক করুন।
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="smart_home_working_Simulation.html">Open Live Simulation</a>
+      <a class="btn btn-secondary" href="Arduino%20Uno%20Circuit%20Diagram.jpeg">View Circuit Diagram</a>
+    </div>
+    <noscript>
+      <p style="margin-top: 16px; margin-bottom: 0; font-size: 0.85rem;">
+        JavaScript নিষ্ক্রিয় রয়েছে — উপরের <strong>Open Live Simulation</strong> লিংকে ক্লিক করুন।
+      </p>
+    </noscript>
+  </main>
+</body>
+</html>
