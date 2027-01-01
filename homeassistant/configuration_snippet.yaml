@@ -1,0 +1,52 @@
+# Home Assistant Manual MQTT Configuration Snippet
+# Matches `tools/ha_mqtt_bridge.py` (device_id: smart_home_uno_01)
+# Paste under `mqtt:` in your Home Assistant `configuration.yaml` if you prefer
+# manual YAML over MQTT Auto-Discovery.
+
+mqtt:
+  binary_sensor:
+    - name: "Smart Home Room Occupancy (PIR)"
+      unique_id: "smart_home_uno_01_occupancy"
+      state_topic: "smart_home_uno/smart_home_uno_01/state"
+      availability_topic: "smart_home_uno/smart_home_uno_01/availability"
+      value_template: "{{ 'ON' if value_json.pir_motion else 'OFF' }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: occupancy
+
+    - name: "Smart Home Light Status"
+      unique_id: "smart_home_uno_01_smart_light"
+      state_topic: "smart_home_uno/smart_home_uno_01/state"
+      availability_topic: "smart_home_uno/smart_home_uno_01/availability"
+      value_template: "{{ 'ON' if value_json.light_on else 'OFF' }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: light
+
+  sensor:
+    - name: "Smart Home Room Temperature (LM35)"
+      unique_id: "smart_home_uno_01_temperature"
+      state_topic: "smart_home_uno/smart_home_uno_01/state"
+      availability_topic: "smart_home_uno/smart_home_uno_01/availability"
+      value_template: "{{ value_json.temp_c }}"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+
+    - name: "Smart Home Fan Speed"
+      unique_id: "smart_home_uno_01_fan_speed"
+      state_topic: "smart_home_uno/smart_home_uno_01/state"
+      availability_topic: "smart_home_uno/smart_home_uno_01/availability"
+      value_template: "{{ value_json.fan_percent }}"
+      unit_of_measurement: "%"
+      icon: "mdi:fan"
+      state_class: measurement
+
+    - name: "Smart Home Estimated Load Power"
+      unique_id: "smart_home_uno_01_estimated_power"
+      state_topic: "smart_home_uno/smart_home_uno_01/state"
+      availability_topic: "smart_home_uno/smart_home_uno_01/availability"
+      value_template: "{{ value_json.estimated_power_w }}"
+      unit_of_measurement: "W"
+      device_class: power
+      state_class: measurement
